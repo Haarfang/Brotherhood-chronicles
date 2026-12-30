@@ -1,1 +1,45 @@
 
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16110e">
+  <title>Les Chroniques du Trésor Interdit</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="story.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="game" id="game">
+    <div class="backdrop" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="embers" aria-hidden="true"></div>
+    <header class="topbar">
+      <span class="brand">LES CHRONIQUES</span>
+      <button id="voice" class="utility" type="button" aria-pressed="false">🔇 Narration</button>
+    </header>
+    <section id="welcome" class="welcome">
+      <div class="crest" aria-hidden="true">✦</div>
+      <p class="eyebrow">Une aventure heroic fantasy</p>
+      <h1>Les Chroniques<br><em>du Trésor Interdit</em></h1>
+      <div class="ornament" aria-hidden="true">━━━━━━ ◇ ━━━━━━</div>
+      <p class="intro">Une annonce. Une promesse de fortune.<br>Une route dont nul ne connaît la fin.</p>
+      <label class="perspective">Point de vue <select id="perspective"><option value="1">Aventurier 1</option><option value="2">Aventurier 2</option></select></label>
+      <button class="primary" id="start" type="button">Commencer l'aventure <span aria-hidden="true">→</span></button>
+    </section>
+    <section id="scene" class="scene" hidden>
+      <div class="chapter"><span>ACTE I</span><i></i><span>L'APPEL DE LA FORTUNE</span></div>
+      <article class="narration" aria-live="polite">
+        <h2 id="scene-title" tabindex="-1"></h2>
+        <p id="scene-text"></p>
+        <p id="scene-result" class="result" hidden></p>
+      </article>
+      <p id="prompt" class="prompt"></p>
+      <div id="choices" class="choices"></div>
+      <button id="next" type="button" class="primary next" hidden>Continuer <span aria-hidden="true">→</span></button>
+      <button id="restart" class="utility restart" type="button">Retour à l'accueil</button>
+    </section>
+  </main>
+</body>
+</html>
