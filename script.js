@@ -10,8 +10,20 @@
   let state=null, history=[], timer=null, token=0, voiceEnabled=false, reacting=false;
   const speechAvailable = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
   function clone(x){return JSON.parse(JSON.stringify(x));}
-  function persist(){try{localStorage.setItem(KEY,JSON.stringify({state,history}));}catch(_){}}
-  function readSave(){try{const x=JSON.parse(localStorage.getItem(KEY));return x?.state&&heroes[x.state.hero]&&window.STORY[x.state.scene]&&Array.isArray(x.history)?x:null;}catch(_){return null;}}
+  function persist(savedState=state){try{localStorage.setItem(KEY,JSON.stringify({state:savedState,history}));}catch(_){}}
+  function readSave(){
+    try{
+      const x=JSON.parse(localStorage.getItem(KEY));
+      if(!x?.state||!heroes[x.state.hero]||!Array.isArray(x.history))return null;
+      const s=x.state;
+      // Les anciennes sauvegardes de l'épreuve du vol restent compatibles.
+      if(s.scene==="recovery"||(s.profile?.epreuve==="ombres"&&s.profile?.resultat&&!["shadow","betrayal","caught","gameover","gameoverFailed"].includes(s.scene))){
+        s.scene=s.profile?.resultat==="echec"?"gameoverFailed":"gameover";
+      }
+      if(["betrayal","caught","gameover","gameoverFailed"].includes(s.scene)){s.locked=true;x.history=[];}
+      return window.STORY[s.scene]?x:null;
+    }catch(_){return null;}
+  }
   function cancel(){clearTimeout(timer);timer=null;token++;reacting=false;if(speechAvailable)window.speechSynthesis.cancel();el.auto.hidden=true;}
   function speak(text,done){
     if(!voiceEnabled||!speechAvailable)return false;
@@ -31,11 +43,11 @@
   }
   function route(id){if(state.hero==="dwarf"){if(id==="queue")return "queueSecond";if(id==="recruitment")return "recruitmentSecond";}return id;}
   function go(id,prior=clone(state)){
-    history.push(prior);history=history.slice(-60);state.scene=route(id);persist();render();
+    if(state.locked)history=[];else{history.push(prior);history=history.slice(-60);}state.scene=route(id);persist();render();
   }
   function back(){
-    if(!state)return;
-    if(reacting&&state.scene!=="gameover"){state=clone(pendingBefore);persist();render();return;}
+    if(!state||state.locked)return;
+    if(reacting){state=clone(pendingBefore);persist();render();return;}
     if(!history.length){home();return;}
     state=history.pop();persist();render();
   }
@@ -67,7 +79,7 @@
       return {roll:n,result:"D20 : "+n+" + "+bonus+" = "+(n+bonus)+" contre "+rival+". "+(win?"Vous remportez cette manche !":"Le mercenaire prend l'avantage !")+" ("+state.arm.wins+"/3 manches gagnées.)"+(end?(success?" — Impressionnant, [NOM] !":" — Eh bien, au moins vous avez essayé !"): " La foule réclame la manche suivante."),next:end?"recruitment":"arm"};
     }
     if(choice.action==="chest"){state.profile.resultat=choice.success?"reussite":"echec";return{result:choice.success?"La rune s'illumine : le coffre s'ouvre dans un souffle doré. — Bien joué, [NOM] !":"Une gerbe d'étincelles jaillit du coffre, qui reste fermé. Loïc rit. — Ce n'est pas la bonne rune, mais l'audace compte aussi.",next:"recruitment"};}
-    if(choice.action==="shadow"){const n=roll(),score=n+choice.bonus,ok=score>=11;state.profile.resultat=ok?"reussite":"echec";return{roll:n,result:"D20 : "+n+" + "+choice.bonus+" = "+score+". "+(ok?"Vous rapportez la bourse à Loïc sans être remarqué.":"Votre tentative échoue. Le mercenaire vous remarque et récupère sa bourse. Loïc vous fait signe de revenir. — Il faudra travailler votre discrétion !"),next:ok?"betrayal":"recruitment"};}
+    if(choice.action==="shadow"){const n=roll(),score=n+choice.bonus,ok=score>=11;state.profile.resultat=ok?"reussite":"echec";return{roll:n,result:"D20 : "+n+" + "+choice.bonus+" = "+score+". "+(ok?"Vous rapportez la bourse à Loïc sans être remarqué.":"Votre tentative échoue. Le mercenaire vous surprend et récupère sa bourse. Les clients se retournent vers vous, furieux."),next:ok?"betrayal":"caught"};}
     return{result:choice.result,next:choice.next};
   }
   function card(choice,i,key){
@@ -83,6 +95,12 @@
       c.classList.add("chosen");Array.from(el.choices.children).forEach(b=>b.disabled=true);
       if(key&&choice.value)state.profile[key]=choice.value;
       const outcome=evaluate(choice);const result=substitute(outcome.result);
+      if(choice.action==="shadow"||state.locked){
+        // Une tentative de vol engage définitivement cette partie.
+        state.locked=true;history=[];el.back.hidden=true;$("restart").hidden=true;
+        // La sauvegarde anticipe la transition pour qu'un rechargement ne permette pas de l'annuler.
+        persist({...state,scene:outcome.next});
+      }
       el.result.replaceChildren();
       if(outcome.roll){const die=document.createElement("span");die.className="die";die.textContent=outcome.roll;die.setAttribute("aria-label","Dé : "+outcome.roll);el.result.append(die);}
       const line=document.createElement("span");line.textContent=result;el.result.append(line);el.result.hidden=false;
@@ -101,7 +119,8 @@
   function render(){
     cancel();const s=window.STORY[state.scene];if(!s){home();return;}
     el.welcome.hidden=true;el.scene.hidden=false;
-    $("game").dataset.background=s.background||"tavern";$("game").dataset.scene=state.scene;$("game").classList.toggle("gameover",!!s.gameover);
+    el.back.hidden=!!state.locked;$("restart").hidden=!!state.locked;
+    $("game").dataset.background=s.background||"tavern";$("game").dataset.scene=state.scene==="caught"?"betrayal":state.scene;$("game").classList.toggle("gameover",!!s.gameover);
     el.title.textContent=s.title;el.text.textContent=substitute(s.text);el.result.hidden=true;el.result.replaceChildren();
     el.prompt.textContent=s.prompt||"";showPortrait(s.portrait);
     if(state.scene==="arm"){const r=state.arm||{round:0,wins:0};el.prompt.textContent="Manche "+(r.round+1)+"/3 · "+r.wins+" gagnée(s)";}
@@ -113,16 +132,22 @@
     if(s.auto){autoAdvance(substitute(s.text),s.next,clone(state),s.auto);speak(substitute(s.text));}
     else speak(substitute(s.text));
   }
-  function home(){if(state&&reacting){state=clone(pendingBefore);persist();}cancel();el.scene.hidden=true;el.welcome.hidden=false;$("game").dataset.background="tavern";$("game").classList.remove("gameover");$("resume").hidden=!readSave();}
+  function home(){if(state?.locked)return;if(state&&reacting){state=clone(pendingBefore);persist();}cancel();el.scene.hidden=true;el.welcome.hidden=false;$("game").dataset.background="tavern";$("game").classList.remove("gameover");$("resume").hidden=!readSave();}
   $("new-game").addEventListener("submit",e=>{
     e.preventDefault();const name=$("hero-name").value.trim();if(!name)return;
     const hero=document.querySelector('input[name="hero"]:checked').value;
     state={name,hero,scene:"profile",profile:{},arm:null};history=[];persist();render();
   });
   $("hero-name").addEventListener("input",()=>{if($("hero-name").value.trim().toLowerCase()==="thorstein")document.querySelector('input[name="hero"][value="dwarf"]').checked=true;});
-  $("resume").addEventListener("click",()=>{const save=readSave();if(save){state=save.state;history=save.history;render();}});
+  $("resume").addEventListener("click",()=>{const save=readSave();if(save){state=save.state;history=save.history;persist();render();}});
   $("restart").addEventListener("click",home);el.back.addEventListener("click",back);
-  el.next.addEventListener("click",()=>{const s=window.STORY[state.scene];if(s.end)home();else if(s.next)go(s.next);});
+  el.next.addEventListener("click",()=>{
+    if(!state||reacting)return;
+    const s=window.STORY[state.scene];
+    if(s.retry){state={name:state.name,hero:state.hero,scene:"profile",profile:{},arm:null};history=[];persist();render();}
+    else if(s.end)home();
+    else if(s.next)go(s.next);
+  });
   el.voice.addEventListener("click",()=>{voiceEnabled=!voiceEnabled;el.voice.setAttribute("aria-pressed",String(voiceEnabled));el.voice.textContent=voiceEnabled?"🔊 Narration":"🔇 Narration";if(!voiceEnabled&&speechAvailable)window.speechSynthesis.cancel();else if(!el.scene.hidden&&!reacting)speak(el.text.textContent);});
   if(!speechAvailable){el.voice.disabled=true;el.voice.textContent="Narration indisponible";}
   window.addEventListener("pagehide",()=>{if(speechAvailable)window.speechSynthesis.cancel();});
