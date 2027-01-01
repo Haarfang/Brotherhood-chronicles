@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Crimson+Text:wght@400;600&display=swap');
 :root{color-scheme:dark;--gold:#e4bf79;--cream:#e9dfcb;--dark:#16110e;--muted:#c0ac91}
 *{box-sizing:border-box}
@@ -63,3 +62,20 @@ h2:focus{outline:none}
 
 .perspective{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px;font-size:.95rem;color:var(--cream)}
 .perspective select{font:inherit;color:var(--cream);background:#201710;border:1px solid #ab8548;border-radius:4px;padding:8px 12px}
+
+/* Interrogatoire : neuf illustrations originales dans une planche 3 × 3. */
+.card-art.richesse::before,.card-art.gloire::before,.card-art.savoir::before,
+.card-art.affronter::before,.card-art.examiner::before,.card-art.dialoguer::before,
+.card-art.opportunisme::before,.card-art.prudence::before,.card-art.loyaute::before{
+  background-image:url("assets/cards/interrogatoire.png");
+  background-size:300% auto;
+}
+.card-art.richesse::before{background-position:0 0}
+.card-art.gloire::before{background-position:50% 0}
+.card-art.savoir::before{background-position:100% 0}
+.card-art.affronter::before{background-position:0 50%}
+.card-art.examiner::before{background-position:50% 50%}
+.card-art.dialoguer::before{background-position:100% 50%}
+.card-art.opportunisme::before{background-position:0 100%}
+.card-art.prudence::before{background-position:50% 100%}
+.card-art.loyaute::before{background-position:100% 100%}
