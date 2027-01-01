@@ -79,3 +79,39 @@ h2:focus{outline:none}
 .card-art.opportunisme::before{background-position:0 100%}
 .card-art.prudence::before{background-position:50% 100%}
 .card-art.loyaute::before{background-position:100% 100%}
+
+/* Interface solo : identité, profil, navigation et changement de décor. */
+.new-game{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(460px,100%);margin:auto}
+.new-game>label{font-size:1.13rem;color:var(--gold)}
+.new-game>input{width:100%;padding:12px 15px;border:1px solid #ad8b55;color:var(--cream);background:#201710e8;border-radius:4px;font:inherit;font-size:1.1rem}
+.hero-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.hero-option{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid #856838;background:#211811d9;border-radius:6px;padding:7px;cursor:pointer}
+.hero-option:has(input:checked){border:2px solid #e8c17b;box-shadow:0 0 16px #e8c17b55}
+.hero-option input{position:absolute;top:8px;left:8px;accent-color:#e4bf79}
+.hero-option img{height:110px;width:100%;object-fit:cover;object-position:center 25%}
+.hero-option span{font-size:1.08rem;color:var(--gold)}
+.hero-panel{display:flex;align-items:center;gap:20px;max-width:620px;width:100%;border:1px solid #a87a4260;background:#17100de8;padding:12px;border-radius:8px}
+.hero-panel img{width:clamp(105px,26vw,195px);height:clamp(150px,34vw,280px);object-fit:cover;object-position:center 20%;border-radius:4px}
+.hero-panel h3{margin:0 0 8px;font-size:clamp(1.6rem,4vw,2.5rem);color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif}
+.hero-panel p{margin:0}
+.navigation{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.narration p{white-space:pre-line}
+.game[data-background="private"] .backdrop{background-image:url("assets/backgrounds/salle-privee.png")}
+.game[data-background="black"] .backdrop,.game[data-background="black"] .veil,.game[data-background="black"] .embers{background:#100908;animation:none}
+.game.gameover .narration{border-color:#71352d;background:#150c0b}
+.game.gameover h2{color:#c45a4d;font-size:clamp(3rem,8vw,5.5rem);letter-spacing:.08em}
+.auto-status{width:min(320px,100%);text-align:center;color:#c5ac83;font-size:.88rem}
+.auto-track{height:4px;border-radius:99px;background:#a87a4238;overflow:hidden;margin-top:6px}
+.auto-track i{display:block;width:100%;height:100%;background:#dfb46f;transform-origin:left;animation:deplete var(--duration,5s) linear both}
+@keyframes deplete{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.die{display:inline-grid;place-items:center;vertical-align:middle;width:45px;height:45px;margin:0 12px 5px 0;background:#533d20;border:1px solid #dfb46f;color:#fbe2a5;font-size:1.5rem;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);animation:dice .65s ease-out both}
+@keyframes dice{0%{transform:rotate(-200deg) scale(.5);opacity:0}100%{transform:rotate(0) scale(1);opacity:1}}
+.card-art.porte-or::before,.card-art.porte-fer::before,.card-art.porte-runes::before,.card-art.epee::before,.card-art.lanterne::before,.card-art.cloche::before,.card-art.bras::before,.card-art.coffre::before,.card-art.ombres::before{background-image:url("assets/cards/epreuves.png");background-size:300% auto}
+.card-art.porte-or::before{background-position:0 0}.card-art.porte-fer::before{background-position:50% 0}.card-art.porte-runes::before{background-position:100% 0}
+.card-art.epee::before{background-position:0 50%}.card-art.lanterne::before{background-position:50% 50%}.card-art.cloche::before{background-position:100% 50%}
+.card-art.bras::before{background-position:0 100%}.card-art.coffre::before{background-position:50% 100%}.card-art.ombres::before{background-position:100% 100%}
+@media(max-width:620px){.hero-option img{height:90px}.welcome{padding:24px 0 36px}.hero-panel{gap:12px}}
+.game[data-background="private"] .backdrop{animation:revealroom .85s ease-out both,drift 20s ease-in-out infinite alternate}
+@keyframes revealroom{from{opacity:0}to{opacity:1}}
+.game[data-scene="betrayal"] .backdrop{animation:brawl .5s ease-in-out 2}
+@keyframes brawl{0%,100%{transform:translateX(0) scale(1.02)}25%{transform:translateX(-5px) scale(1.02)}75%{transform:translateX(5px) scale(1.02)}}
