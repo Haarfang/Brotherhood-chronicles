@@ -2,7 +2,7 @@
 window.STORY = {
   arrival: {
     title: "L'auberge du Dernier Repos",
-    text: "Depuis plusieurs jours, une annonce est placardée dans les rues du royaume : « Recherche aventuriers pour une expédition exceptionnelle. Récompense considérable garantie. » Attiré par la promesse, vous poussez la lourde porte de l'auberge. Des bardes font danser les voyageurs, les chopes s'entrechoquent, des rires éclatent autour des tables et des mercenaires s'affrontent aux dés. Au fond de la salle, un voyageur reçoit les candidats à son étrange mission.",
+    text: "Vous poussez la lourde porte de l'auberge du Dernier Repos. Une vague de chaleur vous accueille. Des bardes font danser les voyageurs, les chopes s'entrechoquent, des rires éclatent autour des tables et des mercenaires s'affrontent aux dés. Au fond de la salle, un voyageur reçoit les candidats à son étrange mission.",
     prompt: "Que faites-vous ?",
     choices: [
       { title: "Observer", symbol: "◉", image: "observe", description: "Étudier le mystérieux voyageur.", result: "Le voyageur porte un manteau usé et garde un parchemin retourné sur la table. Il semble particulièrement attentif aux personnes qui attendent leur tour.", next: "queue" },
@@ -57,80 +57,113 @@ window.STORY = {
   },
   interview: {
     title: "Un regard persistant",
-    text: "L'homme assis devant vous ne semble pas pressé de vous accueillir. Il termine une gorgée de sa chope, la repose lentement, puis relève les yeux. Son regard parcourt votre silhouette, de vos bottes jusqu'à votre visage, s'attardant quelques instants sur votre équipement. Un silence s'installe. Il incline légèrement la tête. — Hum… Intéressant. Vous n'avez pas tout à fait l'allure des précédents candidats. Asseyez-vous. J'ai quelques questions à vous poser.",
-    prompt: "",
-    choices: [],
-    next: "motivation"
+    text: "L'homme termine sa chope, vous examine des bottes jusqu'au visage, s'attardant sur votre équipement. [REMARQUE] — Asseyez-vous, [NOM]. J'ai quelques questions à vous poser.",
+    choices: [], next: "motivation"
   },
   motivation: {
-    title: "L'entretien — 1/3",
-    text: "Loïc croise les bras. — Tout aventurier possède une motivation qui le pousse à prendre la route. Certains recherchent la richesse, d'autres la gloire, d'autres encore repoussent sans cesse les limites de leurs connaissances. Et vous ? Qu'est-ce qui vous anime réellement ?",
-    prompt: "Choisissez votre réponse",
-    profileKey: "motivation",
+    title: "Les trois portes du destin",
+    text: "— Au terme d'un long voyage, vous arrivez devant trois portes. Derrière la première repose de quoi satisfaire tous vos désirs, mais aucun barde ne chantera jamais votre nom. Derrière la deuxième, votre nom traversera les siècles, mais vos poches resteront vides. Derrière la troisième se trouvent les réponses aux plus grands mystères de ce monde, mais personne ne reconnaîtra jamais votre génie. Vous ne possédez qu'une seule clé.",
+    prompt: "Quelle porte ouvrirez-vous ?", profileKey: "motivation",
     choices: [
-      { title: "La richesse", symbol: "✷", image: "richesse", value: "richesse", description: "Amasser une fortune.", result: "Loïc esquisse un sourire. — Une motivation classique, mais au moins vous êtes honnête.", next: "jugement" },
-      { title: "La gloire", symbol: "✦", image: "gloire", value: "gloire", description: "Entrer dans la légende.", result: "Loïc hoche la tête. — Les bardes auront peut-être bientôt une nouvelle chanson à écrire.", next: "jugement" },
-      { title: "Le savoir", symbol: "◇", image: "savoir", value: "savoir", description: "Découvrir les secrets du monde.", result: "Loïc se penche légèrement. — La connaissance est une arme redoutable. Encore faut-il savoir la manier.", next: "jugement" }
+      {title:"La porte d'or",image:"porte-or",value:"richesse",description:"La richesse",result:"— La richesse peut prendre toutes sortes de formes, et vous ne serez pas déçu.",next:"jugement"},
+      {title:"La porte de fer",image:"porte-fer",value:"gloire",description:"La renommée",result:"— « Renommée, renommée, qui es-tu, renommée ? » disait un ancien barde. Prenez garde, car elle nous pousse très souvent au-delà de nos limites.",next:"jugement"},
+      {title:"La porte des runes",image:"porte-runes",value:"savoir",description:"Le savoir",result:"Loïc esquisse un sourire. — Le savoir est une arme redoutable, mais certains sacrifices en valent-ils la peine ?",next:"jugement"}
     ]
   },
   jugement: {
-    title: "L'entretien — 2/3",
-    text: "Loïc marque une pause, puis reprend. — Imaginez que, sur votre route, une immense créature à l'apparence terrifiante vous barre le passage. Elle ne vous attaque pas, mais refuse de vous laisser avancer. Quelle serait votre réaction ?",
-    prompt: "Choisissez votre réponse",
-    profileKey: "jugement",
-    choices: [
-      { title: "Affronter", symbol: "⚔", image: "affronter", value: "affronter", description: "Éliminer l'obstacle.", result: "Loïc hausse un sourcil. — Une épée résout bien des problèmes. Elle en crée parfois davantage.", next: "tresor" },
-      { title: "Observer", symbol: "◉", image: "examiner", value: "observer", description: "Comprendre son comportement.", result: "Loïc acquiesce. — Prendre le temps de réfléchir pourrait bien nous sauver la vie.", next: "tresor" },
-      { title: "Dialoguer", symbol: "✧", image: "dialoguer", value: "dialoguer", description: "Chercher à comprendre ses intentions.", result: "Loïc réprime un sourire. — Vous avez donc l'intention de discuter avec nos ennemis ? Voilà qui promet d'être intéressant.", next: "tresor" }
+    title:"Le silence des pierres",
+    text:"— Un voyageur s'aventurait autrefois sur les terres d'un royaume oublié. Au détour d'un chemin, il découvrit un pont. Sur les pierres était gravée une étrange inscription : « Celui qui emprunte ce passage sans en comprendre la raison pourrait regretter d'avoir atteint l'autre rive. » Le voyageur disposait de trois objets, mais ne pouvait en utiliser qu'un seul : une épée, une lanterne et une cloche.",
+    prompt:"Lequel auriez-vous choisi ?",profileKey:"jugement",
+    choices:[
+      {title:"L'épée",image:"epee",value:"affronter",description:"Se préparer à l'inconnu.",result:"— Le fer rassure celui qui le porte. Mais toutes les batailles ne méritent pas d'être menées.",next:"trial"},
+      {title:"La lanterne",image:"lanterne",value:"observer",description:"Éclairer ce qui demeure invisible.",result:"— Une simple flamme suffit parfois à dissiper des siècles de ténèbres.",next:"trial"},
+      {title:"La cloche",image:"cloche",value:"dialoguer",description:"Signaler sa présence et attendre une réponse.",result:"— Voilà un choix peu commun. Encore faut-il savoir écouter lorsque le silence vous répond.",next:"trial"}
     ]
   },
-  tresor: {
-    title: "L'entretien — 3/3",
-    text: "Le voyageur reprend sa chope, en boit une gorgée et la repose. — Supposons que vous découvriez un coffre contenant une richesse inestimable. Vos compagnons sont momentanément absents. Personne n'est là pour vous observer. Que faites-vous ?",
-    prompt: "Choisissez votre réponse",
-    profileKey: "tresor",
-    choices: [
-      { title: "Opportunisme", symbol: "✷", image: "opportunisme", value: "opportunisme", description: "Je récupère ma part.", result: "Loïc pose une main sur sa bourse. — Je vois… Je garderai un œil sur ma bourse.", next: "recruitment" },
-      { title: "Prudence", symbol: "◇", image: "prudence", value: "prudence", description: "J'examine le coffre.", result: "Loïc hoche lentement la tête. — Sage décision. Les trésors ne sont pas toujours ce qu'ils paraissent.", next: "recruitment" },
-      { title: "Loyauté", symbol: "✦", image: "loyaute", value: "loyaute", description: "J'attends mes compagnons.", result: "Loïc esquisse un sourire sincère. — Voilà une qualité que j'apprécie particulièrement chez mes compagnons de route.", next: "recruitment" }
+  trial:{
+    title:"La preuve par les actes",
+    text:"Loïc pose sa chope. — Bien, assez parlé. Les paroles sont une chose, les actes en sont une autre. Je vous propose trois épreuves. Libre à vous de choisir celle qui vous permettra de me convaincre de votre valeur, [NOM].",
+    prompt:"De quoi êtes-vous capable ?",profileKey:"epreuve",
+    choices:[
+      {title:"Le bras de fer",image:"bras",value:"force",description:"Défier un mercenaire.",result:"Loïc vous conduit vers un colosse qui fait craquer ses doigts. — À vous de jouer !",next:"arm"},
+      {title:"Le coffre magique",image:"coffre",value:"coffre",description:"Briser le sceau enchanté.",result:"Le voyageur dépose un petit coffre sur la table. Trois runes s'illuminent.",next:"chest"},
+      {title:"Le défi des ombres",image:"ombres",value:"ombres",description:"Prouver votre discrétion.",result:"Loïc désigne un mercenaire. — Rapportez-moi sa bourse sans qu'il ne remarque quoi que ce soit.",next:"shadow"}
     ]
   },
-  recruitment: {
-    title: "Vous êtes engagé",
-    text: "Le voyageur garde le silence quelques secondes. Il tire un parchemin, saisit une plume et inscrit votre nom. — Très bien. Je pense que nous pourrions faire affaire. Prenez une chope à mes frais et installez-vous à cette table. Il me reste encore une personne à recruter. Nous discuterons de la mission lorsque notre compagnie sera au complet.",
-    prompt: "",
-    choices: [],
-    next: "assembly"
-  },
-  recruitmentSecond: {
-    title: "La compagnie est au complet",
-    text: "Le voyageur garde le silence quelques secondes. Il tire un parchemin, saisit une plume et inscrit votre nom. — Très bien. Je pense que nous pourrions faire affaire. Il désigne alors l'aventurier installé à une table voisine. — Voici votre futur compagnon de route. Suivez-moi, certaines affaires méritent de ne pas être entendues par toutes les oreilles de cette auberge.",
-    prompt: "",
-    choices: [],
-    next: "mission"
-  },
-  assembly: {
-    title: "Deux aventuriers",
-    text: "Depuis votre table, vous voyez le voyageur accueillir un dernier candidat. Vous n'entendez pas leurs réponses, couvertes par les rires et la musique. Quelques instants plus tard, ils vous rejoignent. — Bien ! Il semblerait que nous soyons enfin au complet. Suivez-moi, nous allons poursuivre cette conversation dans un endroit plus discret.",
-    prompt: "",
-    choices: [],
-    next: "mission"
-  },
-  mission: {
-    title: "Le marché du voyageur",
-    text: "À l'abri des regards, Loïc déroule une carte sur la table. « Je vais aller droit au but. Je cherche à pénétrer dans la demeure d'un dragon et à m'emparer de son trésor. Deux fragments d'un artefact ancien permettent d'en ouvrir les portes. Le premier se trouve dans un sanctuaire forestier, le second dans une forteresse abandonnée au-delà des terres du Nord. »",
-    prompt: "Quelle est votre réaction ?",
-    choices: [
-      { title: "La récompense", symbol: "✷", image: "approach", description: "Demander ce que rapporte l'expédition.", result: "« Une récompense exceptionnelle, je vous l'assure. Nous en reparlerons lorsque nous aurons atteint la demeure. »", next: "end" },
-      { title: "Les reliques", symbol: "◇", image: "observe", description: "Examiner la carte et les deux emplacements.", result: "Loïc désigne les deux lieux. « Sans les fragments, les protections de la demeure sont infranchissables. Voilà pourquoi notre route commence dans les bois. »", next: "end" },
-      { title: "Les dangers", symbol: "✦", image: "listen", description: "Interroger Loïc sur les risques.", result: "« Je ne prétendrai pas qu'une telle expédition soit sans danger. Mais ensemble, nous avons de meilleures chances. Vous restez libres de votre décision. »", next: "end" }
+  arm:{
+    title:"Le bras de fer",text:"Le colosse verrouille sa main autour de la vôtre. Des clients se rassemblent et commencent à parier.",prompt:"Choisissez votre approche",
+    choices:[
+      {title:"Force brute",image:"bras",description:"Tout donner.",action:"arm",bonus:1},
+      {title:"Résister",image:"epee",description:"Tenir bon.",action:"arm",bonus:2},
+      {title:"Feinter",image:"ombres",description:"Surprendre votre adversaire.",action:"arm",bonus:0}
     ]
   },
-  end: {
-    title: "La route vous attend",
-    text: "Loïc replie le parchemin. « Si vous acceptez, nous partirons à l'aube. Reposez-vous bien. Nous avons une longue route devant nous. »",
-    prompt: "",
-    choices: [],
-    end: true
+  chest:{
+    title:"Le coffre enchanté",text:"Une inscription devient lisible : « Je nais dans l'obscurité, je danse sans pieds, je dévore sans bouche et l'eau me fait taire. Quel est mon nom ? » Trois runes apparaissent.",prompt:"Touchez une rune",
+    choices:[
+      {title:"La flamme",image:"lanterne",description:"Rune de feu.",action:"chest",success:true},
+      {title:"La pierre",image:"porte-runes",description:"Rune de terre.",action:"chest",success:false},
+      {title:"Le vent",image:"cloche",description:"Rune d'air.",action:"chest",success:false}
+    ]
+  },
+  shadow:{
+    title:"Le défi des ombres",text:"Le mercenaire rit à gorge déployée avec ses compagnons. La salle est animée. Loïc vous observe, l'air innocent.",prompt:"Choisissez votre approche",
+    choices:[
+      {title:"La discrétion",image:"ombres",description:"Tenter votre chance.",action:"shadow",bonus:2},
+      {title:"La diversion",image:"listen",description:"Jouer avec l'agitation de la salle.",action:"shadow",bonus:3},
+      {title:"L'audace",image:"approach",description:"Se fier à votre chance.",action:"shadow",bonus:0}
+    ]
+  },
+  betrayal:{
+    title:"Une récompense inattendue",text:"Vous déposez la bourse sur la table, triomphant. Loïc l'examine, sourit, puis se lève brusquement. — AU VOLEUR ! CET HOMME VIENT DE DÉROBER VOTRE BOURSE !",
+    prompt:"La salle explose dans une bagarre générale !",
+    choices:[
+      {title:"Se défendre",image:"epee",description:"Faire face à la foule.",result:"Une chope traverse la salle. Vous êtes débordé par la foule et mis à l'écart.",next:"gameover"},
+      {title:"S'expliquer",image:"dialoguer",description:"Protester contre la trahison.",result:"Personne ne vous entend au milieu du vacarme. Vous êtes maîtrisé et mis à l'écart.",next:"gameover"},
+      {title:"Prendre la fuite",image:"ombres",description:"Échapper au chaos.",result:"Un tabouret vous barre le chemin. Les clients vous rattrapent et vous mettent à l'écart.",next:"gameover"}
+    ]
+  },
+  gameover:{
+    title:"GAME OVER",text:"Vous avez réussi votre mission. Malheureusement, votre employeur était un imbécile. Cause de votre défaite : excès de confiance.",
+    choices:[],next:"recovery",auto:6500,background:"black",gameover:true
+  },
+  recovery:{
+    title:"Quelques instants plus tard…",text:"Loïc vous retrouve, hilare. — Excellent ! Discret, certes… mais peut-être un peu trop confiant. Allez, revenez. J'ai vu ce que je voulais voir.",choices:[],next:"recruitment"
+  },
+  recruitment:{
+    title:"Vous êtes engagé",text:"Loïc prend une plume et inscrit votre nom. — Très bien, [NOM]. Je pense que nous pourrions faire affaire. Prenez une chope à mes frais. Il me reste encore une personne à recruter.",choices:[],next:"assembly"
+  },
+  recruitmentSecond:{
+    title:"La compagnie est au complet",text:"Loïc inscrit votre nom. — Très bien, [NOM]. Je pense que nous pourrions faire affaire. Permettez-moi de vous présenter votre futur compagnon de route.",choices:[],next:"companion"
+  },
+  assembly:{
+    title:"Deux aventuriers",text:"Depuis votre table, vous voyez le voyageur accueillir un dernier candidat. Les rires et la musique couvrent leur conversation. Quelques instants plus tard, ils vous rejoignent. — Bien ! Il semblerait que nous soyons enfin au complet.",choices:[],next:"companion"
+  },
+  companion:{
+    title:"Votre compagnon de route",text:"[COMPAGNON_INTRO] Loïc jette un coup d'œil autour de lui. — Certaines affaires méritent de ne pas être entendues par toutes les oreilles de cette auberge. Suivez-moi.",choices:[],next:"privateRoom",portrait:"companion"
+  },
+  privateRoom:{
+    title:"À l'abri des oreilles indiscrètes",text:"Vous traversez la foule, passez derrière le comptoir et empruntez un étroit couloir. Loïc pousse une lourde porte. Le vacarme de l'auberge s'étouffe. Seuls quelques chandeliers éclairent une table de chêne. Il ferme la porte et déroule une carte.",choices:[],next:"mission",background:"private"
+  },
+  mission:{
+    title:"Le marché du voyageur",text:"— Je vais aller droit au but. Je cherche à pénétrer dans la demeure d'un dragon et à m'emparer de son trésor. Deux fragments d'un artefact ancien, la Clé d'Astralys, permettent d'en ouvrir les portes. Le premier se trouve dans un sanctuaire forestier, le second dans les vestiges d'une ancienne forteresse naine au Nord.",
+    prompt:"Quelle est votre réaction ?",background:"private",
+    choices:[
+      {title:"La récompense",image:"richesse",description:"Demander ce que rapporte l'expédition.",result:"— Imaginez pouvoir vous offrir tout ce dont vous avez toujours rêvé. Des terres, un château, une vie entière sans avoir à vous soucier du lendemain. Voilà le genre de récompense dont nous parlons.",next:"accept"},
+      {title:"Les reliques",image:"porte-runes",description:"Examiner la carte.",result:"— Sans les fragments, les protections de la demeure sont infranchissables. Voilà pourquoi notre route commence dans les bois.",next:"accept"},
+      {title:"Les dangers",image:"epee",description:"Interroger Loïc sur les risques.",result:"— Je ne prétendrai pas qu'une telle expédition soit sans danger. Mais ensemble, nous avons de meilleures chances.",next:"accept"}
+    ]
+  },
+  accept:{
+    title:"Le début d'une alliance",text:"Loïc replie le parchemin et vous tend la main. Votre compagnon acquiesce. — Alors, [NOM], partez-vous avec nous ?",choices:[],next:"end",button:"Accepter la mission",background:"private"
+  },
+  end:{
+    title:"La route vous attend",text:"— Parfait ! Nous partirons à l'aube. Profitez de cette soirée, les prochaines risquent d'être moins agréables.\n\nFin de l'acte I — La suite de l'aventure vous attend.",choices:[],end:true,background:"private"
+  },
+  profile:{
+    title:"Votre légende commence ici",text:"[NOM], voici votre personnage. [CLASSE]",portrait:"hero",choices:[],next:"city",button:"Entrer dans l'aventure"
+  },
+  city:{
+    title:"L'appel de la fortune",text:"[INTRO] Un parchemin placardé dans les rues attire votre attention : « Recherche aventuriers pour une expédition exceptionnelle. Récompense considérable garantie. Rendez-vous à l'auberge du Dernier Repos. »",choices:[],next:"arrival",button:"Entrer dans l'auberge"
   }
 };
