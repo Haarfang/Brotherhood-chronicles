@@ -1,4 +1,3 @@
-
 // Les choix et leurs conséquences sont définis ici, indépendamment du moteur.
 window.STORY = {
   arrival: {
@@ -33,7 +32,7 @@ window.STORY = {
   },
   queueLast: {
     title: "Encore quelques instants",
-    text: "La file se réduit. Vous entendez le voyageur dire : « La récompense sera à la hauteur de vos attentes. » Un autre aventurier vient de s'asseoir à sa table. Votre tour approche.",
+    text: "La file se réduit. Vous entendez le voyageur dire : « La récompense sera à la hauteur de vos attentes. » Un autre aventurier termine son entretien à la table du voyageur. Votre tour approche.",
     prompt: "Que faites-vous en attendant ?",
     choices: [
       { title: "Siffler", symbol: "♫", image: "listen", description: "Attirer l'attention du barde.", result: "Le barde s'incline dans votre direction. Le voyageur vous remarque enfin et vous fait un signe de la main.", next: "meetingSecond" },
@@ -41,23 +40,85 @@ window.STORY = {
       { title: "Insulter", symbol: "⚡", image: "approach", description: "Railler cette lenteur légendaire.", result: "« On aura le temps de voir pousser une forêt ! » Le voyageur lève les yeux, amusé. « J'espère que votre patience est à la hauteur de votre répartie. Approchez. »", next: "meetingSecond" }
     ]
   },
+  // L'entrée de chaque aventurier converge vers le même entretien.
   meetingSecond: {
     title: "Enfin votre tour",
-    text: "Le voyageur vous accueille. « Ah ! Il semblerait que nous soyons enfin au complet. Installez-vous. » Il désigne l'aventurier déjà assis, puis jette un coup d'œil autour de lui. « Certaines affaires méritent de ne pas être entendues par toutes les oreilles de cette auberge. Suivez-moi. »",
+    text: "Le dernier candidat s'éloigne en marmonnant. Le premier aventurier a quitté la table du voyageur pour s'installer un peu plus loin. L'homme vous fait signe d'approcher.",
+    prompt: "",
+    choices: [],
+    next: "interview"
+  },
+  meeting: {
+    title: "Votre tour est arrivé",
+    text: "Le candidat qui vous précède quitte la table en marmonnant quelques mots incompréhensibles. Le voyageur vous fait signe d'approcher.",
+    prompt: "",
+    choices: [],
+    next: "interview"
+  },
+  interview: {
+    title: "Un regard persistant",
+    text: "L'homme assis devant vous ne semble pas pressé de vous accueillir. Il termine une gorgée de sa chope, la repose lentement, puis relève les yeux. Son regard parcourt votre silhouette, de vos bottes jusqu'à votre visage, s'attardant quelques instants sur votre équipement. Un silence s'installe. Il incline légèrement la tête. — Hum… Intéressant. Vous n'avez pas tout à fait l'allure des précédents candidats. Asseyez-vous. J'ai quelques questions à vous poser.",
+    prompt: "",
+    choices: [],
+    next: "motivation"
+  },
+  motivation: {
+    title: "L'entretien — 1/3",
+    text: "Loïc croise les bras. — Tout aventurier possède une motivation qui le pousse à prendre la route. Certains recherchent la richesse, d'autres la gloire, d'autres encore repoussent sans cesse les limites de leurs connaissances. Et vous ? Qu'est-ce qui vous anime réellement ?",
+    prompt: "Choisissez votre réponse",
+    profileKey: "motivation",
+    choices: [
+      { title: "La richesse", symbol: "✷", image: "richesse", value: "richesse", description: "Amasser une fortune.", result: "Loïc esquisse un sourire. — Une motivation classique, mais au moins vous êtes honnête.", next: "jugement" },
+      { title: "La gloire", symbol: "✦", image: "gloire", value: "gloire", description: "Entrer dans la légende.", result: "Loïc hoche la tête. — Les bardes auront peut-être bientôt une nouvelle chanson à écrire.", next: "jugement" },
+      { title: "Le savoir", symbol: "◇", image: "savoir", value: "savoir", description: "Découvrir les secrets du monde.", result: "Loïc se penche légèrement. — La connaissance est une arme redoutable. Encore faut-il savoir la manier.", next: "jugement" }
+    ]
+  },
+  jugement: {
+    title: "L'entretien — 2/3",
+    text: "Loïc marque une pause, puis reprend. — Imaginez que, sur votre route, une immense créature à l'apparence terrifiante vous barre le passage. Elle ne vous attaque pas, mais refuse de vous laisser avancer. Quelle serait votre réaction ?",
+    prompt: "Choisissez votre réponse",
+    profileKey: "jugement",
+    choices: [
+      { title: "Affronter", symbol: "⚔", image: "affronter", value: "affronter", description: "Éliminer l'obstacle.", result: "Loïc hausse un sourcil. — Une épée résout bien des problèmes. Elle en crée parfois davantage.", next: "tresor" },
+      { title: "Observer", symbol: "◉", image: "examiner", value: "observer", description: "Comprendre son comportement.", result: "Loïc acquiesce. — Prendre le temps de réfléchir pourrait bien nous sauver la vie.", next: "tresor" },
+      { title: "Dialoguer", symbol: "✧", image: "dialoguer", value: "dialoguer", description: "Chercher à comprendre ses intentions.", result: "Loïc réprime un sourire. — Vous avez donc l'intention de discuter avec nos ennemis ? Voilà qui promet d'être intéressant.", next: "tresor" }
+    ]
+  },
+  tresor: {
+    title: "L'entretien — 3/3",
+    text: "Le voyageur reprend sa chope, en boit une gorgée et la repose. — Supposons que vous découvriez un coffre contenant une richesse inestimable. Vos compagnons sont momentanément absents. Personne n'est là pour vous observer. Que faites-vous ?",
+    prompt: "Choisissez votre réponse",
+    profileKey: "tresor",
+    choices: [
+      { title: "Opportunisme", symbol: "✷", image: "opportunisme", value: "opportunisme", description: "Je récupère ma part.", result: "Loïc pose une main sur sa bourse. — Je vois… Je garderai un œil sur ma bourse.", next: "recruitment" },
+      { title: "Prudence", symbol: "◇", image: "prudence", value: "prudence", description: "J'examine le coffre.", result: "Loïc hoche lentement la tête. — Sage décision. Les trésors ne sont pas toujours ce qu'ils paraissent.", next: "recruitment" },
+      { title: "Loyauté", symbol: "✦", image: "loyaute", value: "loyaute", description: "J'attends mes compagnons.", result: "Loïc esquisse un sourire sincère. — Voilà une qualité que j'apprécie particulièrement chez mes compagnons de route.", next: "recruitment" }
+    ]
+  },
+  recruitment: {
+    title: "Vous êtes engagé",
+    text: "Le voyageur garde le silence quelques secondes. Il tire un parchemin, saisit une plume et inscrit votre nom. — Très bien. Je pense que nous pourrions faire affaire. Prenez une chope à mes frais et installez-vous à cette table. Il me reste encore une personne à recruter. Nous discuterons de la mission lorsque notre compagnie sera au complet.",
+    prompt: "",
+    choices: [],
+    next: "assembly"
+  },
+  recruitmentSecond: {
+    title: "La compagnie est au complet",
+    text: "Le voyageur garde le silence quelques secondes. Il tire un parchemin, saisit une plume et inscrit votre nom. — Très bien. Je pense que nous pourrions faire affaire. Il désigne alors l'aventurier installé à une table voisine. — Voici votre futur compagnon de route. Suivez-moi, certaines affaires méritent de ne pas être entendues par toutes les oreilles de cette auberge.",
     prompt: "",
     choices: [],
     next: "mission"
   },
-  meeting: {
-    title: "Une proposition singulière",
-    text: "Le voyageur vous accueille d'un signe de tête. « Ah ! Vous avez vu mon annonce, j'imagine ? Prenez place. Nous attendons encore quelqu'un. » Peu après, un second aventurier rejoint la table. Le voyageur vous invite tous les deux à le suivre vers une petite salle isolée.",
+  assembly: {
+    title: "Deux aventuriers",
+    text: "Depuis votre table, vous voyez le voyageur accueillir un dernier candidat. Vous n'entendez pas leurs réponses, couvertes par les rires et la musique. Quelques instants plus tard, ils vous rejoignent. — Bien ! Il semblerait que nous soyons enfin au complet. Suivez-moi, nous allons poursuivre cette conversation dans un endroit plus discret.",
     prompt: "",
     choices: [],
     next: "mission"
   },
   mission: {
     title: "Le marché du voyageur",
-    text: "À l'abri des regards, Loïc déroule une carte sur la table. « Je vais aller droit au but. Je cherche à pénétrer dans la demeure d'un dragon. Deux fragments d'un artefact ancien permettent d'en ouvrir les portes. Le premier se trouve dans un sanctuaire forestier, le second dans une forteresse abandonnée au-delà des terres du Nord. »",
+    text: "À l'abri des regards, Loïc déroule une carte sur la table. « Je vais aller droit au but. Je cherche à pénétrer dans la demeure d'un dragon et à m'emparer de son trésor. Deux fragments d'un artefact ancien permettent d'en ouvrir les portes. Le premier se trouve dans un sanctuaire forestier, le second dans une forteresse abandonnée au-delà des terres du Nord. »",
     prompt: "Quelle est votre réaction ?",
     choices: [
       { title: "La récompense", symbol: "✷", image: "approach", description: "Demander ce que rapporte l'expédition.", result: "« Une récompense exceptionnelle, je vous l'assure. Nous en reparlerons lorsque nous aurons atteint la demeure. »", next: "end" },
