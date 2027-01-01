@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -6,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#16110e">
   <title>Les Chroniques du Trésor Interdit</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="story.js" defer></script>
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="story.js?v=3" defer></script>
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
   <main class="game" id="game">
@@ -25,11 +24,20 @@
       <h1>Les Chroniques<br><em>du Trésor Interdit</em></h1>
       <div class="ornament" aria-hidden="true">━━━━━━ ◇ ━━━━━━</div>
       <p class="intro">Une annonce. Une promesse de fortune.<br>Une route dont nul ne connaît la fin.</p>
-      <label class="perspective">Point de vue <select id="perspective"><option value="1">Aventurier 1</option><option value="2">Aventurier 2</option></select></label>
-      <button class="primary" id="start" type="button">Commencer l'aventure <span aria-hidden="true">→</span></button>
+      <form id="new-game" class="new-game">
+        <label for="hero-name">Toute légende commence par un nom.</label>
+        <input id="hero-name" name="hero-name" maxlength="40" autocomplete="off" placeholder="Votre prénom ou nom de personnage" required>
+        <div class="hero-options" role="group" aria-label="Personnage">
+          <label class="hero-option"><input type="radio" name="hero" value="pyro" checked><img src="assets/characters/pyromancien.png" alt=""><span>Le pyromancien</span></label>
+          <label class="hero-option"><input type="radio" name="hero" value="dwarf"><img src="assets/characters/thorstein.png" alt=""><span>Thorstein</span></label>
+        </div>
+        <button class="primary" id="start" type="submit">Commencer l'aventure →</button>
+        <button class="utility" id="resume" type="button" hidden>Reprendre la partie</button>
+      </form>
     </section>
     <section id="scene" class="scene" hidden>
       <div class="chapter"><span>ACTE I</span><i></i><span>L'APPEL DE LA FORTUNE</span></div>
+      <div id="hero-panel" class="hero-panel" hidden></div>
       <article class="narration" aria-live="polite">
         <h2 id="scene-title" tabindex="-1"></h2>
         <p id="scene-text"></p>
@@ -38,7 +46,8 @@
       <p id="prompt" class="prompt"></p>
       <div id="choices" class="choices"></div>
       <button id="next" type="button" class="primary next" hidden>Continuer <span aria-hidden="true">→</span></button>
-      <button id="restart" class="utility restart" type="button">Retour à l'accueil</button>
+      <div id="auto-status" class="auto-status" hidden><span>Suite automatique…</span><div class="auto-track"><i></i></div></div>
+      <div class="navigation"><button id="back" class="utility" type="button">← Revenir en arrière</button><button id="restart" class="utility restart" type="button">Retour à l'accueil</button></div>
     </section>
   </main>
 </body>
