@@ -66,13 +66,13 @@ window.STORY = {
     prompt: "Quelle porte ouvrirez-vous ?", profileKey: "motivation",
     choices: [
       {title:"La porte d'or",image:"porte-or",value:"richesse",description:"La richesse",result:"— La richesse peut prendre toutes sortes de formes, et vous ne serez pas déçu.",next:"jugement"},
-      {title:"La porte de fer",image:"porte-fer",value:"gloire",description:"La renommée",result:"— « Renommée, renommée, qui es-tu, renommée ? » disait un ancien barde. Prenez garde, car elle nous pousse très souvent au-delà de nos limites.",next:"jugement"},
+      {title:"La porte de fer",image:"porte-fer",value:"gloire",description:"La renommée",result:"— « Renommée, renommée, qui es-tu, renommée ? » chantait un ancien barde. Prenez garde, car elle nous pousse très souvent au-delà de nos limites.",next:"jugement"},
       {title:"La porte des runes",image:"porte-runes",value:"savoir",description:"Le savoir",result:"Loïc esquisse un sourire. — Le savoir est une arme redoutable, mais certains sacrifices en valent-ils la peine ?",next:"jugement"}
     ]
   },
   jugement: {
     title:"Le silence des pierres",
-    text:"— Un voyageur s'aventurait autrefois sur les terres d'un royaume oublié. Au détour d'un chemin, il découvrit un pont. Sur les pierres était gravée une étrange inscription : « Celui qui emprunte ce passage sans en comprendre la raison pourrait regretter d'avoir atteint l'autre rive. » Le voyageur disposait de trois objets, mais ne pouvait en utiliser qu'un seul : une épée, une lanterne et une cloche.",
+    text:"Loïc hoche lentement la tête, puis fait tourner sa chope entre ses mains. — Intéressant… Mais permettez-moi de vous soumettre une autre énigme.\n\n— Un voyageur s'aventurait autrefois sur les terres d'un royaume oublié. Au détour d'un chemin, il découvrit un pont. Sur les pierres était gravée une étrange inscription : « Celui qui emprunte ce passage sans en comprendre la raison pourrait regretter d'avoir atteint l'autre rive. » Le voyageur disposait de trois objets, mais ne pouvait en utiliser qu'un seul : une épée, une lanterne et une cloche.",
     prompt:"Lequel auriez-vous choisi ?",profileKey:"jugement",
     choices:[
       {title:"L'épée",image:"epee",value:"affronter",description:"Se préparer à l'inconnu.",result:"— Le fer rassure celui qui le porte. Mais toutes les batailles ne méritent pas d'être menées.",next:"trial"},
@@ -82,7 +82,7 @@ window.STORY = {
   },
   trial:{
     title:"La preuve par les actes",
-    text:"Loïc pose sa chope. — Bien, assez parlé. Les paroles sont une chose, les actes en sont une autre. Je vous propose trois épreuves. Libre à vous de choisir celle qui vous permettra de me convaincre de votre valeur, [NOM].",
+    text:"Loïc acquiesce, termine sa chope et la repose sur la table. — Je commence à mieux vous cerner. Les paroles sont une chose, les actes en sont une autre. Il est temps de passer à la pratique. Je vous propose trois épreuves. Libre à vous de choisir celle qui vous permettra de me convaincre de votre valeur, [NOM].",
     prompt:"De quoi êtes-vous capable ?",profileKey:"epreuve",
     choices:[
       {title:"Le bras de fer",image:"bras",value:"force",description:"Défier un mercenaire.",result:"Loïc vous conduit vers un colosse qui fait craquer ses doigts. — À vous de jouer !",next:"arm"},
@@ -118,17 +118,28 @@ window.STORY = {
     title:"Une récompense inattendue",text:"Vous déposez la bourse sur la table, triomphant. Loïc l'examine, sourit, puis se lève brusquement. — AU VOLEUR ! CET HOMME VIENT DE DÉROBER VOTRE BOURSE !",
     prompt:"La salle explose dans une bagarre générale !",
     choices:[
-      {title:"Se défendre",image:"epee",description:"Faire face à la foule.",result:"Une chope traverse la salle. Vous êtes débordé par la foule et mis à l'écart.",next:"gameover"},
-      {title:"S'expliquer",image:"dialoguer",description:"Protester contre la trahison.",result:"Personne ne vous entend au milieu du vacarme. Vous êtes maîtrisé et mis à l'écart.",next:"gameover"},
-      {title:"Prendre la fuite",image:"ombres",description:"Échapper au chaos.",result:"Un tabouret vous barre le chemin. Les clients vous rattrapent et vous mettent à l'écart.",next:"gameover"}
+      {title:"Se défendre",image:"epee",description:"Faire face à la foule.",result:"Une chope traverse la salle. Vous êtes débordé par la foule, roué de coups, puis jeté dehors.",next:"gameover"},
+      {title:"S'expliquer",image:"dialoguer",description:"Protester contre la trahison.",result:"Personne ne vous entend au milieu du vacarme. Vous êtes maîtrisé, passé à tabac et expulsé de l'auberge.",next:"gameover"},
+      {title:"Prendre la fuite",image:"ombres",description:"Échapper au chaos.",result:"Un tabouret vous barre le chemin. Les clients vous rattrapent, vous passent à tabac et vous jettent dehors.",next:"gameover"}
+    ]
+  },
+  caught:{
+    title:"Pris la main dans le sac",
+    text:"Le mercenaire vous saisit brusquement par le poignet et vous arrache sa bourse. — AU VOLEUR ! Regardez-moi ce misérable ! La musique s'interrompt, les clients se lèvent et plusieurs chopes se renversent. Vous cherchez Loïc du regard, mais il continue de siroter sa chope comme si de rien n'était.",
+    prompt:"La salle explose dans une bagarre générale !",
+    choices:[
+      {title:"Se défendre",image:"epee",description:"Faire face aux mercenaires.",result:"Vous tentez de vous défendre, mais les clients vous encerclent. Submergé par le nombre, vous êtes roué de coups, puis jeté dehors.",next:"gameoverFailed"},
+      {title:"S'expliquer",image:"dialoguer",description:"Tenter de convaincre le mercenaire.",result:"— C'était une épreuve ! criez-vous. Le mercenaire n'en croit pas un mot. La foule vous passe à tabac avant de vous expulser de l'auberge.",next:"gameoverFailed"},
+      {title:"Prendre la fuite",image:"ombres",description:"Essayer de rejoindre la sortie.",result:"Vous tentez de vous frayer un chemin jusqu'à la porte, mais les clients vous rattrapent. Après une pluie de coups, ils vous jettent dans la rue.",next:"gameoverFailed"}
     ]
   },
   gameover:{
     title:"GAME OVER",text:"Vous avez réussi votre mission. Malheureusement, votre employeur était un imbécile. Cause de votre défaite : excès de confiance.",
-    choices:[],next:"recovery",auto:6500,background:"black",gameover:true
+    choices:[],end:true,retry:true,button:"Retenter votre chance",background:"black",gameover:true
   },
-  recovery:{
-    title:"Quelques instants plus tard…",text:"Loïc vous retrouve, hilare. — Excellent ! Discret, certes… mais peut-être un peu trop confiant. Allez, revenez. J'ai vu ce que je voulais voir.",choices:[],next:"recruitment"
+  gameoverFailed:{
+    title:"GAME OVER",text:"Vous voilà dans la rue, quelques bleus de plus et aucune récompense. Votre aventure s'achève avant même d'avoir commencé. Cause de votre défaite : un manque de discrétion.",
+    choices:[],end:true,retry:true,button:"Retenter votre chance",background:"black",gameover:true
   },
   recruitment:{
     title:"Vous êtes engagé",text:"Loïc prend une plume et inscrit votre nom. — Très bien, [NOM]. Je pense que nous pourrions faire affaire. Prenez une chope à mes frais. Il me reste encore une personne à recruter.",choices:[],next:"assembly"
